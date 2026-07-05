@@ -12,7 +12,7 @@ from app.database.user import get_user
 from app.core.config import settings
 from app.core.logger import logger
 
-# ── Password Utils ──────────────────────────────────────────
+# Password Utils 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str) -> str:
@@ -21,7 +21,7 @@ def hash_password(password: str) -> str:
 def verify_password(plain: str, hashed: str) -> bool:
     return pwd_context.verify(plain, hashed)
 
-# ── Token utils ──────────────────────────────────────────
+# Token utils 
 def create_access_token(data: dict, temp: bool = False):
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + timedelta(minutes=1440 if temp else settings.ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -35,7 +35,7 @@ def verify_token(token: str):
     except JWTError:
         return None
 
-# ── Auth dependency ──────────────────────────────────────
+#  Auth dependency 
 http_bearer = HTTPBearer()
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(http_bearer)):
     """
@@ -47,33 +47,38 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(h
         raise HTTPException(status_code=401, detail="Invalid token")
     return payload
 
-# ── Fixed authLogin ──────────────────────────────────────
+# Fixed authLogin 
 async def authLogin(key: str, password: str):
     try:
-        user = await get_user(key, include_password=True)
-        if not user:
-            logger.warning(f"login failed: user {key} not found")
+        async with AsyncSessionLocal() as session:
+            logger.info(f"attempting login for user: {key}")
+            stmt = select(User).where(User.username == key)
+            user = await session.execute(stmt)
+            user = user.scalars().first()
+            if not user:
+                logger.warning(f"login failed: user {key} not found")
+                return {
+                    "status": False,
+                    "status_code": 404,
+                    "message": "user not found"
+                }
+            elif not verify_password(password, user.password):
+                logger.warning(f"login failed: incorrect password for user {key}")
+                return {
+                    "status": False,
+                    "status_code": 401,
+                    "message": f"wrong password for {user.username}"
+                }
+            token = create_access_token({
+                "uid": str(user.id),
+                "username": user.username
+            })
             return {
-                "status": False,
-                "status_code": 404,
-                "message": "user not found"
+                "status": True,
+                "status_code": 200,
+                "access_token": token,
+                "username": user.username
             }
-        if not verify_password(password, user.password):
-            logger.warning(f"login failed: incorrect password for user {key}")
-            return {
-                "status": False,
-                "status_code": 401,
-                "message": f"wrong password for {user.username}"
-            }
-        token = create_access_token({
-            "uid": str(user.id),
-            "username": user.username
-        })
-        return {
-            "status": True,
-            "status_code": 200,
-            "access_token": token
-        }
     except Exception as e:
         logger.error(f"error occurred while logging in: {e}")
         return {
