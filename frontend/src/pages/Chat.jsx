@@ -6,8 +6,7 @@ import { IoIosArrowBack, IoIosArrowDropdownCircle } from "react-icons/io";
 import { SlOptionsVertical } from "react-icons/sl";
 import { IoSend } from "react-icons/io5";
 
-
-import { ProfileMini } from "../components/Profile.jsx";
+import ProfileMini from "../components/ProfileMini.jsx";
 import { getToken } from "../utils/auth.js";
 import Sidebar from "../components/ChatSidebar.jsx";
 import useWebSocket from '../hooks/websocket.jsx';
@@ -132,6 +131,7 @@ function ChatMessages({ messages }) {
             {messages.map((message, index) => (
                 <Message key={index} message={message} />
             ))}
+
 
             <div ref={messagesEndRef} />
             {!atBottom && (

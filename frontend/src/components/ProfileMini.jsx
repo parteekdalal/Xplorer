@@ -10,7 +10,7 @@ import { Header } from "./Header";
 
 const BACKEND = import.meta.env.VITE_API;
 
-export function ProfileMini({ username, handleExit }) {
+export default function ProfileMini({ username, handleExit }) {
     const [userInfo, setUserInfo] = useState(null);
     const genders = {
         m: <IoMdMale style={{color: "#5555ff"}}/>,

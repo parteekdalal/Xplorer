@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ProfileMini } from "./Profile";
+import ProfileMini from "./ProfileMini";
 
 export default function Sidebar({ members, type = "basic" }) {
     const visOptions = ["basic", "public", "private"]
