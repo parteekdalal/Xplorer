@@ -22,10 +22,10 @@ It combines a FastAPI backend with WebSocket-powered matchmaking and chat, plus 
 
 ## Tech Stack
 
-- Backend: Python, FastAPI, SQLAlchemy, asyncpg, Redis, Uvicorn
-- Frontend: React, Vite, React Router, Axios, React Toastify
-- Persistence: PostgreSQL, Redis
-- Containerization: Docker, Docker Compose
+- **Backend:** Python, FastAPI, SQLAlchemy, asyncpg, Redis, Uvicorn
+- **Frontend:** React, Vite, React Router, Axios, React Toastify
+- **Database:** PostgreSQL, Redis
+- **Containerization:** Docker, Docker Compose
 
 ## Getting Started
 
@@ -38,7 +38,7 @@ It combines a FastAPI backend with WebSocket-powered matchmaking and chat, plus 
     - Node.js (frontend development)
     - Python 3.11+ (backend development)
     - PostgreSQL (primary database)
-    - Redis (secondary development)
+    - Redis (secondary database)
 
 ### Environment Variables
 

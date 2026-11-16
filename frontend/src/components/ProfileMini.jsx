@@ -34,7 +34,7 @@ export default function ProfileMini({ username, handleExit }) {
     return (
         <>
         <div id="profile-mini">
-            <div id="profile-header">
+            <div id="profile-mini-header">
                 {/* <img src="/Xplorer.png" alt="profile pic" className='pfp'/> */}
                 <div className="txt-span header-section container-v">
                     <h1 className='txt-secondary'>{userInfo?.display_name || "No Name"}</h1>

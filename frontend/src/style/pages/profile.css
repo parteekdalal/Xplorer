@@ -1,23 +1,11 @@
-#profile-mini {
-    min-width: 450px;
-    height: 143px;
-    position: absolute;
-    top: 10px;
-    left: 50px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    border-radius: var(--border-radius-lg);
+#profile-page {
+    width: 100vw;
+    min-height: 100vh;
+
 }
-#profile-mini .container-h { gap: 5px; }
-#profile-mini .container-v { gap: 5px;}
 
 #profile-header {
-    width: 420px;
-    min-height: 80px;
-    padding: 15px;
-    z-index: 202;
-    
+    padding: 5px 10px;
     display: flex;
     align-items: center;
     gap: 10px;

@@ -2,7 +2,8 @@ uvicorn[standard]
 fastapi
 httpx
 sqlalchemy
-psycopg2
+greenlet
+psycopg2-binary
 pydantic
 pydantic[email]
 redis
