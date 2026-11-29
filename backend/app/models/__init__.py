@@ -11,4 +11,4 @@ from app.models.profiles import Profile
 from app.models.relations import Relation
 
 from app.models.conversatons import Conversation
-from backend.app.models.messages import Message
+from app.models.messages import Message

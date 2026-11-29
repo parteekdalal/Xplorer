@@ -2,7 +2,8 @@ from fastapi import APIRouter, Depends
 
 from app.schemas.user import XploreRequest
 from app.database.auth import get_current_user
-from app.database.user import getUser, xploreWaitlist
+from app.database.user import getUser
+from app.database.xplore import xploreWaitlist
 
 router = APIRouter(prefix='/user', tags=['user'])
 

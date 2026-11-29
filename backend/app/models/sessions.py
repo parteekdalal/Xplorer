@@ -9,11 +9,9 @@ class Session(Base):
     """
     __tablename__ = "sessions"
 
-    id: Mapped[int] =           mapped_column(InterruptedError, primary_key=True, autoincrement=True)
+    id: Mapped[int] =           mapped_column(Integer, primary_key=True, autoincrement=True)
 
     user_id: Mapped[int] =      mapped_column(Integer, ForeignKey("users.id"))
     token_hash: Mapped[str] =   mapped_column(String(128), nullable=False)                     # IMP
     expires_at: Mapped[int] =   mapped_column(Integer, nullable=False)                         # IMP
     device: Mapped[str] =       mapped_column(String(128), nullable=False)                     # IMP
-
-    

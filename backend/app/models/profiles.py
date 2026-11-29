@@ -10,7 +10,7 @@ class Profile(Base):
     __tablename__ = "profiles"
     
     user_id: Mapped[int] =        mapped_column(Integer, ForeignKey("users.id"), primary_key=True)
-    username: Mapped[str] =       mapped_column(String(50), ForeignKey("users.username"), nullable=False)
+    username: Mapped[str] =       mapped_column(String(50), nullable=False)
     
     display_name: Mapped[str] =   mapped_column(String(50), default="")
     bio: Mapped[str] =            mapped_column(String(255), default="no bio")

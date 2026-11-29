@@ -9,6 +9,10 @@ class Relation(Base):
     """
     __tablename__ = "relations"
     
-    user_id: Mapped[int] =        mapped_column(Integer, ForeignKey("users.id"))
-    relative_id: Mapped[int] =        mapped_column(Integer, ForeignKey("users.id"))
-    status: Mapped[str] =       mapped_column(String(50))
+    user_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("users.id"), primary_key=True
+    )
+    relative_id: Mapped[int] = mapped_column(
+        Integer, ForeignKey("users.id"), primary_key=True
+    )
+    status: Mapped[str] = mapped_column(String(50), nullable=False)

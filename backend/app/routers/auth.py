@@ -19,16 +19,10 @@ async def signup(req: SignupRequest):
     user_info = User(
         username= req.username.lower(),
         email= req.email.lower(),
-        password= req.password,
-        birth_year= req.birth_year,
-        gender= req.gender[0].lower(),
-        display_name= req.display_name,
-        bio= req.bio,
-        interests= " ".join(req.interests) if req.interests else "",
-        languages= " ".join(req.languages) if req.languages else ""
+        password= req.password
     )
-    signup_res: bool = await authSignup(user_info)
-    if signup_res:
+    db_response: bool = await authSignup(user_info)
+    if db_response:
         login_res = await authLogin(key=req.username, password=req.password)
         if login_res["status"]: return login_res
     else:
