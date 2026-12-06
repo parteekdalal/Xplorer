@@ -9,5 +9,7 @@ class Credential(Base):
     """
     __tablename__ = "credentials"
     
-    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), primary_key=True)
-    hashed_password: Mapped[str] = mapped_column(String(128), nullable=False)
+    uid: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    
+    username: Mapped[str] = mapped_column(String(128), nullable=False)
+    password: Mapped[str] = mapped_column(String(128), nullable=False)

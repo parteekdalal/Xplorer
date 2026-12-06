@@ -1,6 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
-from app.database.auth import authLogin, authSignup, guestLogin, create_access_token, checkUsername
+from app.database.auth import authLogin, authSignup, guestLogin
+from app.database.user import check_username
 from app.models import User
 from app.schemas.auth import SignupRequest, LoginRequest
 
@@ -34,6 +35,6 @@ def guest():
     
 @router.get("/check_username/{username}")
 async def check_username(username: str):
-    availability = await checkUsername(username=username)
+    availability = await check_username(username=username)
     if availability == -1: HTTPException(status_code=404, detail=f"could not check for the username: {username}")
     return availability

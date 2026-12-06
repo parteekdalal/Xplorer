@@ -2,7 +2,7 @@ import asyncio
 import uuid
 from time import time
 
-from app.database.user import getUser
+from app.database.user import get_user_by_username
 from app.database.redis import getRedis, joinWaitlist, leaveWaitlist, filterWaitlist, getMatchResult, delMatchResult
 
 
@@ -30,7 +30,7 @@ XPLORE_TIMEOUT = 10.0  # total wait budget in seconds
 
 async def xploreWaitlist(username: str, preferred_gender: str) -> dict:
     
-    user_info = await getUser(username)
+    user_info = await get_user_by_username(username)
     data = user_info["data"]
     genders   = [data["gender"], preferred_gender]
 

@@ -10,8 +10,8 @@ class Conversation(Base):
     __tablename__ = "conversations"
     
     id: Mapped[int] =           mapped_column(Integer, primary_key=True, autoincrement=True)
-    type: Mapped[str] =     mapped_column(String(10), nullable=False)      # IMP
+    type: Mapped[str] =     mapped_column(String(16), nullable=False)      # IMP
     
-    members: Mapped[str] = mapped_column(String(100), default="_")
+    members: Mapped[str] = mapped_column(String(128), default="_")
     last_msg_id: Mapped[int] =           mapped_column(Integer, ForeignKey("messages.id"))
     

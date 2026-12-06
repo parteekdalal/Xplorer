@@ -9,10 +9,13 @@ class Relation(Base):
     """
     __tablename__ = "relations"
     
-    user_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("users.id"), primary_key=True
-    )
-    relative_id: Mapped[int] = mapped_column(
-        Integer, ForeignKey("users.id"), primary_key=True
-    )
-    status: Mapped[str] = mapped_column(String(50), nullable=False)
+    user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    relative_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id"), primary_key=True)
+    status: Mapped[int] = mapped_column(Integer, default=0)
+    
+# status:
+# 0 - friends request not accepted by relative yet
+# 1 - friend
+# 2 - close friends
+# 3 - blocked
+
