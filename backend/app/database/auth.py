@@ -6,8 +6,9 @@ from datetime import datetime, timedelta, timezone
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
-from app.models.credentials import Credential
+from app.models.users import User
 from app.database import AsyncSessionLocal
+from app.database.user import get_user
 from app.core.config import settings
 from app.core.logger import logger
 
@@ -49,34 +50,30 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(h
 # ── Fixed authLogin ──────────────────────────────────────
 async def authLogin(key: str, password: str):
     try:
-        async with AsyncSessionLocal() as session:
-            logger.info(f"attempting login for user: {key}")
-            stmt = select(Credential).where(Credential.username == key)
-            user = await session.execute(stmt)
-            user = user.scalars().first()
-            if not user:
-                logger.warning(f"login failed: user {key} not found")
-                return {
-                    "status": False,
-                    "status_code": 404,
-                    "message": "user not found"
-                }
-            elif not verify_password(password, user.password):
-                logger.warning(f"login failed: incorrect password for user {key}")
-                return {
-                    "status": False,
-                    "status_code": 401,
-                    "message": f"wrong password for {user.username}"
-                }
-            token = create_access_token({
-                "uid": str(user.uid),
-                "username": user.username
-            })
+        user = await get_user(key, include_password=True)
+        if not user:
+            logger.warning(f"login failed: user {key} not found")
             return {
-                "status": True,
-                "status_code": 200,
-                "access_token": token
+                "status": False,
+                "status_code": 404,
+                "message": "user not found"
             }
+        if not verify_password(password, user.password):
+            logger.warning(f"login failed: incorrect password for user {key}")
+            return {
+                "status": False,
+                "status_code": 401,
+                "message": f"wrong password for {user.username}"
+            }
+        token = create_access_token({
+            "uid": str(user.id),
+            "username": user.username
+        })
+        return {
+            "status": True,
+            "status_code": 200,
+            "access_token": token
+        }
     except Exception as e:
         logger.error(f"error occurred while logging in: {e}")
         return {
@@ -85,7 +82,7 @@ async def authLogin(key: str, password: str):
             "message": f"{e}"
         }
 
-async def authSignup(user_info: Credential) -> bool:
+async def authSignup(user_info: User) -> bool:
     try:
         async with AsyncSessionLocal() as session:
             logger.info(f"attempting signup for user: {user_info.username}")

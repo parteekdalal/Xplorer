@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
-import axios from 'axios';
 
 import { FaSearch, FaToolbox, FaPlus } from 'react-icons/fa';
 import { IoEnter } from "react-icons/io5";
 
-import { Header } from '../components/basicComponents.jsx';
+import { Header } from '../components/Header.jsx';
 
 import { getToken } from "../utils/auth.js";
 import { handleXplore, getRooms } from "../utils/home.js";

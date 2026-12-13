@@ -1,7 +1,8 @@
 from sqlalchemy import String, Integer, ForeignKey
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models import Base
+from app.models.conversation_members import ConversationMember
 
 class Conversation(Base):
     """
@@ -12,6 +13,10 @@ class Conversation(Base):
     id: Mapped[int] =           mapped_column(Integer, primary_key=True, autoincrement=True)
     type: Mapped[str] =     mapped_column(String(16), nullable=False)      # IMP
     
-    members: Mapped[str] = mapped_column(String(128), default="_")
+    members: Mapped[list["ConversationMember"]] = relationship(
+    "ConversationMember",
+    back_populates="conversation",
+    cascade="all, delete-orphan",
+)
     last_msg_id: Mapped[int] =           mapped_column(Integer, ForeignKey("messages.id"))
     

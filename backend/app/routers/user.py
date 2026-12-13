@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends
 
 from app.schemas.user import XploreRequest
 from app.database.auth import get_current_user
-from app.database.user import get_user_by_username
+from app.database.user import get_user
 from app.database.xplore import xploreWaitlist
 
 router = APIRouter(prefix='/user', tags=['user'])
@@ -13,7 +13,7 @@ async def get_me(token = Depends(get_current_user)):
 
 @router.get("/{username}")
 async def get_user(username: str):
-    return await get_user_by_username(username)
+    return await get_user(username)
 
 @router.post("/xplore")
 async def xplore(req: XploreRequest):

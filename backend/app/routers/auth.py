@@ -34,7 +34,7 @@ def guest():
     return guestLogin()
     
 @router.get("/check_username/{username}")
-async def check_username(username: str):
+async def checkUsername(username: str):
     availability = await check_username(username=username)
     if availability == -1: HTTPException(status_code=404, detail=f"could not check for the username: {username}")
     return availability

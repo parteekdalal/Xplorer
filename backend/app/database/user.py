@@ -6,7 +6,7 @@ from app.models.users import User
 from app.models.profiles import Profile
 from app.core.logger import logger
 
-async def get_user_by_id(uid: int):
+async def get_profile_by_id(uid: int):
     """
     Get a user's info by their user id.  
     
@@ -27,19 +27,19 @@ async def get_user_by_id(uid: int):
                     "message": "user not found"
                 }
             logger.info(f"retrieving user - {uid}'s profile information")
-            return {
-                "status": True,
-                "status_code": 200,
-                "data": {
-                    "email": user.email,
-                    "display_name": user.display_name,
-                    "bio": user.bio,
-                    "age": datetime.now().year - user.birth_year,
-                    "gender": user.gender,
-                    "interests": user.interests.split(),
-                    "languages": user.languages.split()
-                }            
-            }
+        return {
+            "status": True,
+            "status_code": 200,
+            "data": {
+                "email": user.email,
+                "display_name": user.display_name,
+                "bio": user.bio,
+                "age": datetime.now().year - user.birth_year,
+                "gender": user.gender,
+                "interests": user.interests.split(),
+                "languages": user.languages.split()
+            }            
+        }
     except Exception as e:
         logger.error(f"error retrieving user: {e}")
         return {
@@ -48,35 +48,40 @@ async def get_user_by_id(uid: int):
             "message": f"{e}"
         }
         
-async def get_user_by_username(key: str):
+async def get_user(key: str|int, exact_match=True, include_password=False):
     """
-    Get a user's info by their user id.  
+    Get a user's info by their user username(str) or id(int).
     
-    :param key: key
-    :type key: int
+    :param key: username or id
+    :type key: int|str
+    
+    :param exact_match: looks for an exact match if `True`. Returns the first row if 
+    :type exact_match: int|str
+    
+    :param include_password: include the stored password hash for authentication
     """
     try:
         async with AsyncSessionLocal() as session:
-            logger.info(f"attempting to retrieve user: {key}")
-            stmt = select(User).where(User.username == key)
+            if isinstance(key, int):    
+                logger.info(f"attempting to retrieve user by id: {key}")
+                stmt = select(User).where(User.id == key)
+            else:
+                logger.info(f"attempting to retrieve user by username: {key}")
+                stmt = select(User).where(User.username == key)
+                
             user = await session.execute(stmt)
-            user = user.scalars().first()
+            user = user.scalar_one_or_none() if exact_match else user.scalars().first()
             if not user:
                 logger.warning(f"user not found: {key}")
-                return {
-                    "status": False,
-                    "status_code": 404,
-                    "message": "user not found"
-                }
+                return None
+            
             logger.info(f"user found: {key}")
-            return get_user_by_id(user.id)
+            if not include_password:
+                del user.password
+            return user
     except Exception as e:
         logger.error(f"error retrieving user: {e}")
-        return {
-            "status": False,
-            "status_code": 404,
-            "message": f"{e}"
-        }
+        return None
 
 async def search_username(key: str):
     """
