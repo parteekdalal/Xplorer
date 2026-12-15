@@ -1,0 +1,62 @@
+/* Public Rooms Section */
+#public-rooms {
+    min-height: 50px;
+    max-height: 200px;
+    gap: 5px;
+    padding: 15px;
+    background-color: var(--secondary-7);
+    overflow-y: scroll;
+}
+
+#public-rooms::-webkit-scrollbar { width: 5px; }
+#public-rooms::-webkit-scrollbar-track { background: transparent; }
+#public-rooms::-webkit-scrollbar-thumb {
+    background-color: var(--secondary-6);
+    border-radius: 20px;
+    transition: background-color 200ms ease;
+}
+
+#public-rooms .header { position: relative; }
+#public-rooms .header .members {
+    position: absolute;
+    top: 0;
+    right: 70px;
+}
+#public-rooms .header .members, #public-rooms .room .members {
+    width: 70px;
+    color: var(--success);
+    border-radius: var(--border-radius-sm);
+}
+
+#public-rooms .options {
+    gap: 5px;
+    top: 0;
+    right: 0px;
+    position: absolute;
+    background-color: transparent;
+}
+#public-rooms .btn-mini {
+    height: 28px;
+    width: 28px;
+    background-color: var(--primary-5);
+}
+
+#public-rooms .room {
+    padding-top: 5px;
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--gray-200);
+}
+#public-rooms .room .btn-mini {
+    width: 100px;
+    color: var(--secondary-4);
+    background-color: transparent;
+    font-size: larger;
+}
+#public-rooms .room .btn-mini:hover {
+    color: var(--text-primary);
+    background-color: var(--secondary-4);
+}

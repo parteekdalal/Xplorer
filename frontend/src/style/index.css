@@ -5,6 +5,7 @@
 
 /* Component styles */
 @import './components/header.css';
+@import './components/public-rooms.css';
 @import './components/menu.css';
 @import './components/chat-sidebar.css';
 @import './components/popup.css';

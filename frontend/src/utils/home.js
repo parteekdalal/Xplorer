@@ -7,8 +7,8 @@ const BACKEND = import.meta.env.VITE_API;
 const token = getToken();
 
 // Xplore Methods
-export async function handleXplore(setStatus, navigate) {
-    setStatus("searching");
+export async function handleXplore(setLoading, navigate) {
+    setLoading(true);
     const xploreReq = {
         username: localStorage.getItem("username"),
         preferred_gender: localStorage.getItem("preferred_gender") || "a"
@@ -25,7 +25,7 @@ export async function handleXplore(setStatus, navigate) {
         navigate(`/chat/xplore/${data.room_id}`);
     } catch (err) {
         console.error("error",err);
-    } finally { setStatus(""); };
+    } finally { setLoading(false); };
 }
 
 

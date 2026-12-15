@@ -6,7 +6,7 @@
 body {
     display: flex;
     justify-content: center;
-    background-color: var(--base);
+    background-color: var(--primary-1);
 }
 
 input[type="number"]::-webkit-inner-spin-button,
