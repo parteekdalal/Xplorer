@@ -9,6 +9,7 @@
 @import './components/menu.css';
 @import './components/chat-sidebar.css';
 @import './components/popup.css';
+@import './components/conversations-bar.css';
 
 /* Page styles */
 @import './pages/home.css';

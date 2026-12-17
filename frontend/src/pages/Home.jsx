@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { FaSearch, FaToolbox } from 'react-icons/fa';
 
 import { Header } from '../components/Header.jsx';
+import ConversationsBar from "../components/ConversationsBar.jsx";
 
 import { getToken } from "../utils/auth.js";
 import { handleXplore } from "../utils/home.js";
@@ -12,12 +13,12 @@ const BACKEND = import.meta.env.VITE_API;
 
 export default function Home() {
     const token = getToken();
-    const navigate = useNavigate();
     if (token) {
         return (
             <main id="home-page">
                 <Header />
                 <h2 className="txt headline">Find people like you...</h2>
+                <ConversationsBar />
                 <Xplore />
             </main>
         )

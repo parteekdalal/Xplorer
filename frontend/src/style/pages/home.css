@@ -49,8 +49,9 @@
     font-size: 2rem;
     position: absolute;
     bottom: 100px;
-    color: var(--primary-1);
+    color: var(--primary-9);
     border-radius: var(--border-radius-lg);
-    background-color: hsl(from var(--primary-4) h s l / 0.6);
+    background-color: hsl(from var(--primary-4) h s l / 0.5);
     border: 3px solid var(--primary-4);
+    box-shadow: 0 10px 10px var(--secondary-1);
 }
