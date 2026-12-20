@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { FaSearch, FaToolbox } from 'react-icons/fa';
@@ -13,13 +13,28 @@ const BACKEND = import.meta.env.VITE_API;
 
 export default function Home() {
     const token = getToken();
+    const [loading, setLoading] = useState(false);
+    const toggleLoading = () => {setLoading(!loading); }
+    const quotes = [
+        "Good things happen when you meet someone new",
+        "Every connection starts with a hello",
+        "The best conversations are yet to come",
+
+        "Are you searching or waiting to be found?...",
+        "Your brain needs to be figured out by someone",
+        "Your smile may make a stranger's day",
+        "Someone in the crowd could be the one you need to know",
+        
+    ];
+    const [quote] = useState(() => quotes[Math.floor(Math.random() * quotes.length)]);
+
     if (token) {
         return (
             <main id="home-page">
                 <Header />
-                <h2 className="txt headline">Find people like you...</h2>
-                <ConversationsBar />
-                <Xplore />
+                <h2 className="txt headline">{quote}</h2>
+                <Xplore loadingState={loading} toggleLoading={toggleLoading} />
+                <ConversationsBar />                
             </main>
         )
     } else { 
@@ -48,13 +63,47 @@ function Welcome() {
     )
 }
 
-function Xplore() {
+function Xplore({ loadingState, toggleLoading }) {
     const navigate = useNavigate();
-    const [loading, setLoading] = useState("");
+    
+    if (!loadingState) {
+        return (
+            <div id="xplore-container">
+                <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
+                    Xplore
+                </button>
+            </div>
+        );
+    } else {
+        return (
+            <div id="xplore-container">
+                <Timer />
+                <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
+                    Cancel
+                </button>
+            </div>
+        );
+    }
+}
+
+function XploreTimer() {
+    
+    const [elapsedSeconds, setElapsedSeconds] = useState(0);
+    
+
+    useEffect(() => {
+        const startedAt = Date.now();
+        const interval = setInterval(() => {
+            setElapsedSeconds(Math.floor((Date.now() - startedAt) / 1000));
+        }, 1000);
+
+        return () => clearInterval(interval);
+    }, []);
+
     return (
-        <button id="xplore-btn" onClick={() => { handleXplore(setLoading, navigate); }}>
-            Xplore
-        </button>
-    )
+        <div className="timer">
+            <p>Looking for someone... {elapsedSeconds}s</p>      
+        </div>
+    );
 }
 

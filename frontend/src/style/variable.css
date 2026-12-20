@@ -2,12 +2,12 @@
     --primary-1: hsl(290, 50%, 95%); /* base color */
     --primary-2: hsl(290, 70%, 80%);
 
-    --primary-3: hsl(290, 80%, 40%); /* accent color */
-    --primary-4: hsl(290, 90%, 20%);
-    --primary-5: hsl(290, 100%, 18%);
+    --primary-3: hsl(290, 50%, 70%); /* accent color */
+    --primary-4: hsl(290, 50%, 60%);
+    --primary-5: hsl(290, 70%, 50%);
 
     --primary-6: hsl(290, 100%, 20%); /* contrast colors */
-    --primary-7: hsl(290, 100%, 20%);
+    --primary-7: hsl(290, 100%, 10%);
 
     --primary-8: hsl(290, 100%, 10%);
     --primary-9: hsl(290, 100%, 90%);
@@ -55,12 +55,12 @@
         --primary-1: hsl(290, 50%, 5%); /* base color */
         --primary-2: hsl(290, 90%, 20%);
 
-        --primary-3: hsl(290, 60%, 40%); /* accent color */
-        --primary-4: hsl(290, 80%, 30%);
-        --primary-5: hsl(290, 90%, 20%);
+        --primary-3: hsl(290, 50%, 40%); /* accent color */
+        --primary-4: hsl(290, 50%, 50%);
+        --primary-5: hsl(290, 70%, 70%);
 
-        --primary-6: hsl(290, 70%, 90%); /* contrast colors */
-        --primary-7: hsl(290, 70%, 80%);
+        --primary-6: hsl(290, 70%, 80%); /* contrast colors */
+        --primary-7: hsl(290, 50%, 90%);
 
         --primary-8: hsl(290, 100%, 10%);
         --primary-9: hsl(290, 100%, 90%);

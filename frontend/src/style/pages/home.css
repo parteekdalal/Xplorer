@@ -7,9 +7,11 @@
     background-color: hsl(from var(--secondary-1) h s l / 0.3);
 }
 #home-page .headline {
-    margin: 40px;
+    margin: 100px;
+    max-width: 400px;
     color: var(--primary-3);
     transition: all 200ms ease;
+    text-align: center;
 } #home-page .headline:hover { color: var(--secondary-1); }
 
 /* home page section */
@@ -42,13 +44,16 @@
     scale: 1.01;
     box-shadow: 0 0 10px 0 var(--secondary-2);
 }
+#home-section #xplore-container {
+    position: absolute;
+    bottom: 100px;
+}
 
-#home-page #xplore-btn {
+#xplore-container #xplore-btn {
     width: 200px;
     height: 80px;
     font-size: 2rem;
-    position: absolute;
-    bottom: 100px;
+    
     color: var(--primary-9);
     border-radius: var(--border-radius-lg);
     background-color: hsl(from var(--primary-4) h s l / 0.5);
