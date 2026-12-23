@@ -36,5 +36,7 @@ async def getProfile(username: str):
 
 @router.post("/xplore")
 async def xplore(req: XploreRequest):
-    data = await xploreWaitlist(request=req)
-    return data
+    result = await xploreWaitlist(username=req.username)
+    if not result["status"]:
+        raise HTTPException(status_code=result['status_code'], detail=result['message'])
+    return result

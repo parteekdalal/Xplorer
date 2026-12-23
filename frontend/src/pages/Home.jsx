@@ -77,7 +77,7 @@ function Xplore({ loadingState, toggleLoading }) {
     } else {
         return (
             <div id="xplore-container">
-                <Timer />
+                <XploreTimer />
                 <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
                     Cancel
                 </button>

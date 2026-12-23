@@ -1,9 +1,13 @@
 import asyncio
 import uuid
-from time import time
+from time import monotonic
 
-from app.database.user import get_user
-from app.database.redis import getRedis, joinWaitlist, leaveWaitlist, filterWaitlist, getMatchResult, delMatchResult
+from app.database.user import get_user, get_profile_by_id
+from app.core.config import settings
+
+from app.redis import getRedis
+from app.redis.waitlist import joinWaitlist, leaveWaitlist, filterWaitlist
+from app.redis.match import getMatchResult, delMatchResult
 
 
 # Automatically claims a match:
@@ -26,12 +30,24 @@ return claimed
 """
 
 POLL_INTERVAL  = 0.5   # seconds between Redis polls
-XPLORE_TIMEOUT = 60.0  # total wait budget in seconds
+XPLORE_TIMEOUT = settings.XPLORE_TIMEOUT  # includes 20 seconds with all relaxed matching criteria
 
-async def xploreWaitlist(username: str) -> dict:    
-    user_info = await get_user(username)
-    profile_data = user_info["data"]
-    genders   = [profile_data["gender"], profile_data["preferred_gender"]]
+async def xploreWaitlist(username: str) -> dict:
+    user = await get_user(username)
+    if user is None:
+        return {"status": False, "status_code": 404, "message": "user not found"}
+    if isinstance(user, dict) and not user["status"]:
+        return user
+
+    profile = await get_profile_by_id(user.id)
+    if not profile["status"]:
+        return profile
+
+    profile_data = profile["data"]
+    gender = profile_data["gender"]
+    genders = [gender, profile_data["preferred_gender"]]
+    languages = profile_data["languages"]
+    interests = profile_data["interests"]
 
     await joinWaitlist(
         username=username,
@@ -42,26 +58,35 @@ async def xploreWaitlist(username: str) -> dict:
 
     redis       = getRedis()
     claim_match = redis.register_script(_CLAIM_MATCH_LUA)
-    deadline    = time() + XPLORE_TIMEOUT
+    started_at  = monotonic()
+    deadline    = started_at + XPLORE_TIMEOUT
 
     try:
-        while time() < deadline:
+        while monotonic() < deadline:
 
-            # 1. Were we matched by someone else?
+            # 1. Were we matched by someone else?raise
             match_result = await getMatchResult(username)
             if match_result:
-                room_id, matcher = match_result.split(":", 1)
+                room_id, match_uid = match_result.split(":", 1)
                 await delMatchResult(username)
                 # leaveWaitlist handled by finally; the Lua script
                 # already removed us when the other side claimed the match.
-                return {"status": True, "room_id": room_id, "match": matcher}
+                return {"status": True, "room_id": room_id, "match": match_uid}
 
             # 2. Try to claim a match ourselves
+            elapsed = monotonic() - started_at
+            if elapsed >= 20:
+                genders = [gender, "a"]
+            if elapsed >= 40:
+                interests = []
+            if elapsed >= 60:
+                languages = []
+
             candidates = await filterWaitlist(
                 user_id=username,
                 genders=genders,
-                languages=profile_data["languages"],
-                interests=profile_data["interests"],
+                languages=languages,
+                interests=interests,
             )
 
             for candidate in candidates:
@@ -89,4 +114,4 @@ async def xploreWaitlist(username: str) -> dict:
         # unexpected exception. HDEL on a missing key is a no-op.
         await leaveWaitlist(username)
 
-    return {"status": False, "message": "could not find a match."}
+    return {"status": False, "status_code": 404, "message": "could not find a match."}

@@ -7,7 +7,7 @@ import asyncio
 from app.core.logger import logger
 from app.core.middleware import log_requests
 from app.routers import all_routers
-from app.database.redis import init_redis, close_redis
+from app.redis import init_redis, close_redis
 from app.database import init_db, Base, engine
 
 @asynccontextmanager

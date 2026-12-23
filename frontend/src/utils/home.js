@@ -11,7 +11,6 @@ export async function handleXplore(setLoading, navigate) {
     setLoading(true);
     const xploreReq = {
         username: localStorage.getItem("username"),
-        preferred_gender: localStorage.getItem("preferred_gender") || "a"
     }
     try {
         const response = await axios.post(`http://${BACKEND}/user/xplore`, xploreReq);
