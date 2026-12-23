@@ -1,6 +1,7 @@
 #page-header {
-    height: 70px;
-    width: 100vw;
+    height: 50px;
+    width: max(90vw, 400px);
+    margin: 10px;
     position: sticky;
     top: 0px;
     align-self: center;
@@ -10,21 +11,22 @@
     align-items: center;
     justify-content: space-between;
     backdrop-filter: blur(4px);
-    border-bottom: 2px solid var(--secondary-5);
-    background: linear-gradient(to right, var(--bgt-primary), var(--secondary-7));
-    box-shadow: 0 2px 20px var(--primary-4);
+    background-color: hsl(from var(--primary-4) h s l / 0.5);
+    border: 2px solid var(--secondary-3);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 10px var(--secondary-2);
 }
 #page-header .logo { height: 40px; }
 
 #page-header .header-right {
-    margin-right: 30px;
+    margin-right: 10px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding:  8px 12px;
-    background-color: var(--bgt-primary);
-    border: 2px solid var(--primary-4);
+    gap: 10px;
+    padding:  4px 4px;
+    background-color: transparent;
+    border: 2px solid var(--primary-3);
     border-radius: var(--border-radius);
 }
 #page-header .header-right .btn-mini { scale: 1.2; }
-#page-header .header-right .btn-mini:hover { background-color: var(--secondary-6); }
+#page-header .header-right .btn-mini:hover { background-color: hsl(from var(--secondary-1) h s l / 0.5); }

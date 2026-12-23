@@ -1,139 +1,137 @@
-import asyncio
-import uuid
-from time import time
 from datetime import datetime
 from sqlalchemy import select
 
 from app.database import AsyncSessionLocal
-from app.database.redis import getRedis, joinWaitlist, leaveWaitlist, filterWaitlist, setMatchResult, getMatchResult, delMatchResult
 from app.models.users import User
+from app.models.profiles import Profile
 from app.core.logger import logger
 
-
-# Atomically claims a match:
-#   KEYS[1] = match_results hash
-#   KEYS[2] = waitlist hash
-#   ARGV[1] = candidate username
-#   ARGV[2] = match detail string  "{room_id}:{initiator}"
-#   ARGV[3] = initiator username
-#
-# Uses HSETNX to claim candidate's slot — if it's already claimed by another
-# initiator, this is a no-op and returns 0. On success, removes both parties
-# from the waitlist atomically.
-_CLAIM_MATCH_LUA = """
-local claimed = redis.call('HSETNX', KEYS[1], ARGV[1], ARGV[2])
-if claimed == 1 then
-    redis.call('HDEL', KEYS[2], ARGV[1])
-    redis.call('HDEL', KEYS[2], ARGV[3])
-end
-return claimed
-"""
-
-POLL_INTERVAL  = 0.5   # seconds between Redis polls
-XPLORE_TIMEOUT = 10.0  # total wait budget in seconds
-
-
-async def getUser(key: str):
+async def get_profile_by_id(uid: int):
     """
-    Get a user's info by their username.  
+    Get a user's info by their user id.  
     
-    :param key: username
-    :type key: str
+    :param key: key
+    :type key: int
     """
     try:
         async with AsyncSessionLocal() as session:
-            logger.info(f"attempting to retrieve user: {key}")
-            stmt = select(User).where(User.username == key)
+            logger.info(f"attempting to retrieve user: {uid}")
+            stmt = select(Profile).where(Profile.user_id == uid)
             user = await session.execute(stmt)
             user = user.scalars().first()
             if not user:
-                logger.warning(f"user not found: {key}")
+                logger.warning(f"user not found: {uid}")
                 return {
                     "status": False,
                     "status_code": 404,
                     "message": "user not found"
                 }
+            logger.info(f"retrieving user: {uid}'s profile information")
+        return {
+            "status": True,
+            "status_code": 200,
+            "data": {
+                "display_name": user.display_name,
+                "bio": user.bio,
+                "age": datetime.now().year - user.birth_year,
+                "gender": user.gender,
+                "preferred_gender": user.preferred_gender,
+                "interests": user.interests,
+                "languages": user.languages
+            }            
+        }
+    except Exception as e:
+        error_message = f"error retrieving user: {e}"
+        logger.error(error_message)
+        return {
+            "status": False,
+            "status_code": 404,
+            "message": error_message
+        }
+        
+async def get_user(key: str|int, exact_match=True, include_password=False):
+    """
+    Get a user's info by their user username(str) or id(int).
+    
+    :param key: username or id
+    :type key: int|str
+    
+    :param exact_match: looks for an exact match if `True`. Returns the first row if 
+    :type exact_match: int|str
+    
+    :param include_password: include the stored password hash for authentication
+    """
+    try:
+        async with AsyncSessionLocal() as session:
+            if isinstance(key, int):    
+                logger.info(f"attempting to retrieve user by id: {key}")
+                stmt = select(User).where(User.id == key)
+            else:
+                logger.info(f"attempting to retrieve user by username: {key}")
+                stmt = select(User).where(User.username == key)
+                
+            user = await session.execute(stmt)
+            user = user.scalar_one_or_none() if exact_match else user.scalars().first()
+            if not user:
+                logger.warning(f"user not found: {key}")
+                return None
+            
             logger.info(f"user found: {key}")
+            if not include_password:
+                del user.password
+            return user
+    except Exception as e:
+        error_message = f"error retrieving user: {e}"
+        logger.error(error_message)
+        return {
+            "status": False,
+            "status_code": 401,
+            "message": error_message
+        }
+
+async def search_username(key: str):
+    """
+    Search for a username
+    
+    :param key: key
+    :type key: str
+    """
+    try:
+        async with AsyncSessionLocal() as session:
+            logger.info(f"searching for usernames containing: {key}")
+            stmt = select(User).where(User.username == key)
+            result = await session.execute(stmt)
+            data = result.all()
+            if not data:
+                logger.warning(f"no result for: {key}")
+                return {
+                    "status": False,
+                    "status_code": 404,
+                    "message": "no result"
+                }
+            logger.info(f"fetched users with username: {key}")
             return {
                 "status": True,
                 "status_code": 200,
-                "data": {
-                    "email": user.email,
-                    "display_name": user.display_name,
-                    "bio": user.bio,
-                    "age": datetime.now().year - user.birth_year,
-                    "gender": user.gender,
-                    "interests": user.interests.split(),
-                    "languages": user.languages.split()
-                }            
+                "data": data
             }
     except Exception as e:
-        logger.error(f"error retrieving user: {e}")
+        logger.error(f"error searching for username: {e}")
         return {
             "status": False,
             "status_code": 404,
             "message": f"{e}"
         }
-    
-async def xploreWaitlist(username: str, preferred_gender: str) -> dict:
-    user_info = await getUser(username)
-    data = user_info["data"]
-    genders   = [data["gender"], preferred_gender]
-
-    await joinWaitlist(
-        username=username,
-        genders=genders,
-        languages=data["languages"],
-        interests=data["interests"],
-    )
-
-    redis       = getRedis()
-    claim_match = redis.register_script(_CLAIM_MATCH_LUA)
-    deadline    = time() + XPLORE_TIMEOUT
-
+        
+async def check_username(username: str) -> int:
     try:
-        while time() < deadline:
-
-            # 1. Were we matched by someone else?
-            match_result = await getMatchResult(username)
-            if match_result:
-                room_id, matcher = match_result.split(":", 1)
-                await delMatchResult(username)
-                # leaveWaitlist handled by finally; the Lua script
-                # already removed us when the other side claimed the match.
-                return {"status": True, "room_id": room_id, "match": matcher}
-
-            # 2. Try to claim a match ourselves
-            candidates = await filterWaitlist(
-                user_id=username,
-                genders=genders,
-                languages=data["languages"],
-                interests=data["interests"],
+        async with AsyncSessionLocal() as session:
+            logger.info(f"checking for username: {username}")
+            result = await session.execute(
+                select(User).where(User.username == username)
             )
-
-            for candidate in candidates:
-                room_id      = uuid.uuid4().hex[:6]
-                match_detail = f"{room_id}:{username}"
-
-                claimed = await claim_match(
-                    keys=["match_results", "waitlist"],
-                    args=[candidate["username"], match_detail, username],
-                )
-
-                if claimed:
-                    # Lua already removed both parties from the waitlist.
-                    return {
-                        "status":  True,
-                        "room_id": room_id,
-                        "match":   candidate["username"],
-                    }
-                # Candidate was sniped by a concurrent initiator — try next.
-
-            await asyncio.sleep(POLL_INTERVAL)
-
-    finally:
-        # Guaranteed cleanup: covers timeout, passive match, and any
-        # unexpected exception. HDEL on a missing key is a no-op.
-        await leaveWaitlist(username)
-
-    return {"status": False, "message": "could not find a match."}
+            availabilty = result.scalar_one_or_none() is None
+            return {"availability": int(availabilty)}
+    except Exception as e:
+        logger.error(f"couldn't check availability for username - {username}: {e}")
+        return -1

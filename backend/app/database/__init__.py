@@ -12,11 +12,16 @@ AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 @asynccontextmanager        
 async def get_db():
+    """creates a connections with the database"""
+    
     logger.info("creating a new database session")
     async with AsyncSessionLocal() as session:
         yield session
 
 async def init_db():
+    """
+    creates the database if it doesn't exists.
+    """
     logger.info("initializing postgres database")
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)

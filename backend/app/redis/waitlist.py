@@ -1,23 +1,6 @@
-# app/database/redis.py
-from redis.asyncio import from_url
-from app.core.config import settings
+from app.redis import getRedis
 from app.core.logger import logger
 
-
-redis_client = None
-
-async def init_redis():
-    logger.info("Initializing Redis connection...")
-    global redis_client
-    redis_client = await from_url(settings.REDIS_URL, decode_responses=True)
-
-async def close_redis():
-    await redis_client.close()
-
-def getRedis():
-    return redis_client
-
-# --- METHODS ---
 async def joinWaitlist(username: str, genders: list[str], interests: list[str] = [], languages: list[str] = []) -> dict:
     redis = getRedis()
 
@@ -48,7 +31,7 @@ async def getWaitlist() -> dict[str, str]:
     redis = getRedis()
     data = await redis.hgetall("waitlist")
     return data
-
+  
 def getWaitlistUser(uid: str) -> dict:
     redis = getRedis()
     logger.info(f"waitlist: getting user: {uid}")
@@ -63,37 +46,10 @@ def getWaitlistUser(uid: str) -> dict:
         'interests': uinterests,
         'languages': ulangs
     }
+    
 
-async def createRoom(room_id: str, owner: str):
-    redis = getRedis()
-    await redis.hset(
-        name="rooms",
-        key=owner,
-        value=room_id
-    )
 
-async def getRoomId(owner: str) -> str|None:
-    redis = getRedis()
-    room = await redis.hget(
-        name="rooms",
-        key=owner
-    )
-    return room if room else None
 
-async def setMatchResult(username:str, details:str):
-    redis = getRedis()
-    await redis.hset(
-        name="match_results",
-        key=username,
-        value=details
-    )
-async def getMatchResult(username:str):
-    redis = getRedis()
-    return await redis.hget(name="match_results", key=username)
-
-async def delMatchResult(username:str):
-    redis = getRedis()
-    await redis.hdel("match_results", username)
 
 async def filterWaitlist(user_id: str, genders: list[str] = ["a", "a"], languages: list[str] = ["english"], interests: list[str] = None):
     """

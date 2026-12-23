@@ -1,19 +1,29 @@
 :root {
-    --primary-1: hsl(300, 50%, 15%);
-    --primary-2: hsl(300, 100%, 25%);
-    --primary-3: hsl(300, 100%, 40%);
-    --primary-4: hsl(300, 100%, 50%);
-    --primary-5: hsl(300, 100%, 70%);
-    --primary-6: hsl(300, 60%, 75%);
-    --primary-7: hsl(300, 60%, 90%);
+    --primary-1: hsl(290, 50%, 95%); /* base color */
+    --primary-2: hsl(290, 70%, 80%);
 
-    --secondary-1: hsl(160, 100%, 15%);
-    --secondary-2: hsl(160, 100%, 25%);
-    --secondary-3: hsl(160, 100%, 40%);
-    --secondary-4: hsl(160, 100%, 50%);
-    --secondary-5: hsl(160, 100%, 70%);
-    --secondary-6: hsl(160, 100%, 80%);
-    --secondary-7: hsl(160, 100%, 90%);
+    --primary-3: hsl(290, 50%, 70%); /* accent color */
+    --primary-4: hsl(290, 50%, 60%);
+    --primary-5: hsl(290, 70%, 50%);
+
+    --primary-6: hsl(290, 100%, 20%); /* contrast colors */
+    --primary-7: hsl(290, 100%, 10%);
+
+    --primary-8: hsl(290, 100%, 10%);
+    --primary-9: hsl(290, 100%, 90%);
+
+    --secondary-1: hsl(330, 80%, 80%);
+    --secondary-2: hsl(330, 80%, 60%);
+
+    --secondary-3: hsl(330, 80%, 40%);
+    --secondary-4: hsl(330, 90%, 20%);
+    --secondary-5: hsl(330, 100%, 20%);
+
+    --secondary-6: hsl(330, 100%, 20%);
+    --secondary-7: hsl(330, 100%, 20%);
+
+    --secondary-8: hsl(330, 100%, 10%);
+    --secondary-9: hsl(330, 100%, 90%);
 
     --success: hsl(142, 71%, 45%);
     --warning: hsl(38, 92%, 50%);
@@ -31,22 +41,8 @@
     --gray-800: hsl(0, 0%, 15%);
     --gray-900: hsl(0, 0%, 5%);
 
-    --base: var(--gray-50);
-    --bg-primary: var(--gray-100);
-    --bg-secondary: var(--gray-200);
-    --bg-tertiary: var(--gray-300);
-    --bgt-primary: hsla(0, 0%, 90%, 0.3);
-    --bgt-secondary: hsla(0, 0%, 70%, 0.3);
-    --bgt-tertiary: hsla(0, 0%, 60%, 0.3);
-
     --text-primary: var(--gray-900);
     --text-secondary: var(--gray-700);
-    --text-tertiary: var(--gray-600);
-    --text-inverse: var(--gray-50);
-
-    --shadow-sm: 0 1px 2px 0 hsla(0, 0%, 0%, 0.05);
-    --shadow-md: 0 4px 6px -1px hsla(0, 0%, 0%, 0.1), 0 2px 4px -1px hsla(0, 0%, 0%, 0.06);
-    --shadow-lg: 0 10px 15px -3px hsla(0, 0%, 0%, 0.1), 0 4px 6px -2px hsla(0, 0%, 0%, 0.05);
 
     --border-radius: 15px;
     --border-radius-sm: 10px;
@@ -56,26 +52,39 @@
 /* Dark Theme */
 @media (prefers-color-scheme: dark) {
     :root {
-        --primary-1: hsl(300, 100%, 80%);
-        --primary-2: hsl(300, 100%, 70%);
-        --primary-3: hsl(300, 100%, 50%);
-        --primary-4: hsl(300, 100%, 40%);
-        --primary-5: hsl(300, 100%, 25%);
-        --primary-6: hsl(300, 100%, 15%);
-        --primary-7: hsl(300, 100%, 10%);
+        --primary-1: hsl(290, 50%, 5%); /* base color */
+        --primary-2: hsl(290, 90%, 20%);
 
-        --secondary-1: hsl(160, 100%, 80%);
-        --secondary-2: hsl(160, 100%, 70%);
-        --secondary-3: hsl(160, 100%, 50%);
-        --secondary-4: hsl(160, 100%, 40%);
-        --secondary-5: hsl(160, 100%, 25%);
-        --secondary-6: hsl(160, 100%, 15%);
-        --secondary-7: hsl(160, 70%, 10%);
+        --primary-3: hsl(290, 50%, 40%); /* accent color */
+        --primary-4: hsl(290, 50%, 50%);
+        --primary-5: hsl(290, 70%, 70%);
+
+        --primary-6: hsl(290, 70%, 80%); /* contrast colors */
+        --primary-7: hsl(290, 50%, 90%);
+
+        --primary-8: hsl(290, 100%, 10%);
+        --primary-9: hsl(290, 100%, 90%);
+
+
+        --secondary-1: hsl(330, 80%, 10%);
+        --secondary-2: hsl(330, 80%, 20%);
+
+        --secondary-3: hsl(330, 60%, 40%);
+        --secondary-4: hsl(330, 80%, 30%);
+        --secondary-5: hsl(330, 90%, 20%);
+
+        --secondary-6: hsl(330, 70%, 90%);
+        --secondary-7: hsl(330, 70%, 80%);
+
+        --secondary-8: hsl(330, 100%, 10%);
+        --secondary-9: hsl(330, 100%, 90%);
+
 
         --success: hsl(142, 71%, 55%);
         --warning: hsl(38, 92%, 60%);
         --error: hsl(0, 84%, 65%);
         --info: hsl(199, 89%, 55%);
+
 
         --gray-50: hsl(0, 0%, 5%);
         --gray-100: hsl(0, 0%, 15%);
@@ -87,19 +96,8 @@
         --gray-700: hsl(0, 0%, 75%);
         --gray-800: hsl(0, 0%, 85%);
         --gray-900: hsl(0, 0%, 95%);
-        
-        --bgt-primary: hsla(0, 0%, 0%, 0.3);
-        --bgt-secondary: hsla(0, 0%, 5%, 0.3);
-        --bgt-tertiary: hsla(0, 0%, 10%, 0.3);
 
         --text-primary: var(--gray-900);
-        
         --text-secondary: var(--gray-700);
-        --text-tertiary: var(--gray-600);
-        --text-inverse: var(--gray-50);
-
-        --shadow-sm: 0 1px 2px 0 hsla(0, 0%, 0%, 0.3);
-        --shadow-md: 0 4px 6px -1px hsla(0, 0%, 0%, 0.4), 0 2px 4px -1px hsla(0, 0%, 0%, 0.3);
-        --shadow-lg: 0 10px 15px -3px hsla(0, 0%, 0%, 0.5), 0 4px 6px -2px hsla(0, 0%, 0%, 0.4);
     }
 }

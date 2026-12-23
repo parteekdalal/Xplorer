@@ -6,7 +6,7 @@ import axios from 'axios';
 import { IoMdMale, IoMdFemale, IoMdTransgender } from "react-icons/io";
 
 
-import { Header } from "./basicComponents";
+import { Header } from "./Header";
 
 const BACKEND = import.meta.env.VITE_API;
 

@@ -13,5 +13,6 @@ class Settings(BaseSettings):
     SECRET_KEY: str
     ALGORITHM: str
     ACCESS_TOKEN_EXPIRE_MINUTES: int
+    XPLORE_TIMEOUT: float
 
 settings = Settings()
