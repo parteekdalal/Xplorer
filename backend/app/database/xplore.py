@@ -26,19 +26,18 @@ return claimed
 """
 
 POLL_INTERVAL  = 0.5   # seconds between Redis polls
-XPLORE_TIMEOUT = 10.0  # total wait budget in seconds
+XPLORE_TIMEOUT = 60.0  # total wait budget in seconds
 
-async def xploreWaitlist(username: str, preferred_gender: str) -> dict:
-    
+async def xploreWaitlist(username: str) -> dict:    
     user_info = await get_user(username)
-    data = user_info["data"]
-    genders   = [data["gender"], preferred_gender]
+    profile_data = user_info["data"]
+    genders   = [profile_data["gender"], profile_data["preferred_gender"]]
 
     await joinWaitlist(
         username=username,
         genders=genders,
-        languages=data["languages"],
-        interests=data["interests"],
+        languages=profile_data["languages"],
+        interests=profile_data["interests"],
     )
 
     redis       = getRedis()
@@ -61,8 +60,8 @@ async def xploreWaitlist(username: str, preferred_gender: str) -> dict:
             candidates = await filterWaitlist(
                 user_id=username,
                 genders=genders,
-                languages=data["languages"],
-                interests=data["interests"],
+                languages=profile_data["languages"],
+                interests=profile_data["interests"],
             )
 
             for candidate in candidates:

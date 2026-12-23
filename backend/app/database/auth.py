@@ -1,12 +1,15 @@
 from passlib.context import CryptContext
 from jose import JWTError, jwt
 import uuid
+import hashlib
 from sqlalchemy import select
 from datetime import datetime, timedelta, timezone
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from app.models.users import User
+from app.models.profiles import Profile
+from app.models.sessions import Session as AuthSession
 from app.database import AsyncSessionLocal
 from app.database.user import get_user
 from app.core.config import settings
@@ -48,7 +51,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(h
     return payload
 
 # Fixed authLogin 
-async def authLogin(key: str, password: str):
+async def authLogin(key: str, password: str, device: str = "unknown"):
     try:
         async with AsyncSessionLocal() as session:
             logger.info(f"attempting login for user: {key}")
@@ -73,6 +76,14 @@ async def authLogin(key: str, password: str):
                 "uid": str(user.id),
                 "username": user.username
             })
+            payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+            session.add(AuthSession(
+                user_id=user.id,
+                token_hash=hashlib.sha256(token.encode()).hexdigest(),
+                expires_at=int(payload["exp"]),
+                device=device or "unknown"
+            ))
+            await session.commit()
             return {
                 "status": True,
                 "status_code": 200,
@@ -93,6 +104,16 @@ async def authSignup(user_info: User) -> bool:
             logger.info(f"attempting signup for user: {user_info.username}")
             user_info.password = hash_password(user_info.password)
             session.add(user_info)
+            await session.flush()
+            session.add(Profile(
+                user_id=user_info.id,
+                display_name="",
+                bio="",
+                birth_year=0,
+                gender="",
+                interests=[],
+                languages=[]
+            ))
             await session.commit()
             return True
     except Exception as e:

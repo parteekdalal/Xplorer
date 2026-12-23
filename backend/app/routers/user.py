@@ -1,8 +1,8 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 
 from app.schemas.user import XploreRequest
 from app.database.auth import get_current_user
-from app.database.user import get_user
+from app.database.user import get_user, get_profile_by_id
 from app.database.xplore import xploreWaitlist
 
 router = APIRouter(prefix='/user', tags=['user'])
@@ -12,13 +12,29 @@ async def get_me(token = Depends(get_current_user)):
     return await get_user(token["username"])
 
 @router.get("/{username}")
-async def get_user(username: str):
-    return await get_user(username)
+async def getUser(username: str):
+    result = await get_user(username)
+    if result is None:
+        raise HTTPException(status_code=404, detail="user not found")
+    if isinstance(result, dict) and not result["status"]:
+        raise HTTPException(status_code=result["status_code"], detail=result["message"])
+    return result
+
+@router.get("/profile/{username}")
+async def getProfile(username: str):
+    user = await get_user(username)
+    if user is None:
+        raise HTTPException(status_code=404, detail="user not found")
+    if isinstance(user, dict) and not user["status"]:
+        raise HTTPException(status_code=user['status_code'], detail=user['message'])
+
+    result = await get_profile_by_id(user.id)
+    if not result["status"]:
+        raise HTTPException(status_code=result['status_code'], detail=result['message'])
+
+    return result
 
 @router.post("/xplore")
 async def xplore(req: XploreRequest):
-    result = await xploreWaitlist(
-            username=req.username,
-            preferred_gender=req.preferred_gender
-        )
-    return result
+    data = await xploreWaitlist(request=req)
+    return data

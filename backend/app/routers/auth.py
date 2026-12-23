@@ -10,7 +10,7 @@ router = APIRouter(prefix='/auth', tags=['authentication'])
 # --- endpoints --- 
 @router.post('/login')
 async def login(req: LoginRequest):
-    login_res = await authLogin(key=req.key, password=req.password)
+    login_res = await authLogin(key=req.key, password=req.password, device=req.device)
     if not login_res['status']:
         raise HTTPException(status_code=login_res['status_code'], detail=login_res['message'])
     return login_res
@@ -24,7 +24,7 @@ async def signup(req: SignupRequest):
     )
     db_response: bool = await authSignup(user_info)
     if db_response:
-        login_res = await authLogin(key=req.username, password=req.password)
+        login_res = await authLogin(key=req.username.lower(), password=req.password, device=req.device)
         if login_res["status"]: return login_res
     else:
         raise HTTPException(status_code= 400, detail= "signup failed")

@@ -6,23 +6,40 @@ class UserInfoReq(BaseModel):
     token: str
 
 class XploreRequest(BaseModel):
+    """
+    Schema for a Xplore Request.
+    """
+    
     username: str
-    preferred_gender: str
+    
 
 # RESPONSE
 class UserInfoRes(BaseModel):
     user_id: int
     username: str
-    email: str
 
     display_name: str
     bio: str
+    
     age: int
+    gender: str
+    
+    preferred_gender: str
     interests: List[str]
     languages: List[str]
 
 
 class WSMessage(BaseModel):
+    """
+    Schema definition for a Message.
+    
+    :param content: the message content.
+    :type content: str
+    
+    :param sender: sender's username. `a` (default) means the message is sent by the app.
+    :type sender: str
+    """
+    
     content: str
     sender: str = "a"
     content_type: str = "message"

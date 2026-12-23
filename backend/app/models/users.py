@@ -17,5 +17,5 @@ class User(Base):
 
     created_at: Mapped[str] =   mapped_column(String, default=str(datetime.now()))
     
-    profile = relationship("Profile", back_populates="user", uselist=False)
+    profile = relationship("Profile", back_populates="user", uselist=False, cascade="all, delete-orphan")
 

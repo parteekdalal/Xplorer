@@ -26,26 +26,27 @@ async def get_profile_by_id(uid: int):
                     "status_code": 404,
                     "message": "user not found"
                 }
-            logger.info(f"retrieving user - {uid}'s profile information")
+            logger.info(f"retrieving user: {uid}'s profile information")
         return {
             "status": True,
             "status_code": 200,
             "data": {
-                "email": user.email,
                 "display_name": user.display_name,
                 "bio": user.bio,
                 "age": datetime.now().year - user.birth_year,
                 "gender": user.gender,
-                "interests": user.interests.split(),
-                "languages": user.languages.split()
+                "preferred_gender": user.preferred_gender,
+                "interests": user.interests,
+                "languages": user.languages
             }            
         }
     except Exception as e:
-        logger.error(f"error retrieving user: {e}")
+        error_message = f"error retrieving user: {e}"
+        logger.error(error_message)
         return {
             "status": False,
             "status_code": 404,
-            "message": f"{e}"
+            "message": error_message
         }
         
 async def get_user(key: str|int, exact_match=True, include_password=False):
@@ -80,8 +81,13 @@ async def get_user(key: str|int, exact_match=True, include_password=False):
                 del user.password
             return user
     except Exception as e:
-        logger.error(f"error retrieving user: {e}")
-        return None
+        error_message = f"error retrieving user: {e}"
+        logger.error(error_message)
+        return {
+            "status": False,
+            "status_code": 401,
+            "message": error_message
+        }
 
 async def search_username(key: str):
     """
