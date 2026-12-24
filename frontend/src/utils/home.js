@@ -20,9 +20,11 @@ export async function handleXplore(setLoading, navigate) {
             console.warn(data.message);
             return;
         }
+        console.log("What we received: \n" + data)
         sessionStorage.setItem("ws_url", `ws://${BACKEND}/chat/${data.room_id}?token=${token}`);
         navigate(`/chat/xplore/${data.room_id}`);
     } catch (err) {
+        toast.error(err);
         console.error("error",err);
     } finally { setLoading(false); };
 }

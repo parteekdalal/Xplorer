@@ -2,7 +2,7 @@ import { IoIosArrowBack } from "react-icons/io";
 import { useState } from "react";
 
 export default function ConversationsBar () {
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(true);
 
   return (
     <div id="conversations-bar" className={isCollapsed ? "is-collapsed" : ""}>

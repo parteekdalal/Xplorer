@@ -43,4 +43,4 @@
     background-color: transparent;
     border-bottom: 1px solid var(--primary-1);
     transition: all 100ms ease;
-} .menu-section .btn:hover { background-color: var(--secondary-6); }
+}

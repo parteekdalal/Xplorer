@@ -1,6 +1,6 @@
 :root {
     --primary-1: hsl(290, 50%, 95%); /* base color */
-    --primary-2: hsl(290, 70%, 80%);
+    --primary-2: hsl(290, 70%, 75%);
 
     --primary-3: hsl(290, 50%, 70%); /* accent color */
     --primary-4: hsl(290, 50%, 60%);
@@ -12,8 +12,8 @@
     --primary-8: hsl(290, 100%, 10%);
     --primary-9: hsl(290, 100%, 90%);
 
-    --secondary-1: hsl(330, 80%, 80%);
-    --secondary-2: hsl(330, 80%, 60%);
+    --secondary-1: hsl(330, 80%, 95%);
+    --secondary-2: hsl(330, 80%, 80%);
 
     --secondary-3: hsl(330, 80%, 40%);
     --secondary-4: hsl(330, 90%, 20%);
@@ -67,7 +67,7 @@
 
 
         --secondary-1: hsl(330, 80%, 10%);
-        --secondary-2: hsl(330, 80%, 20%);
+        --secondary-2: hsl(330, 90%, 20%);
 
         --secondary-3: hsl(330, 60%, 40%);
         --secondary-4: hsl(330, 80%, 30%);

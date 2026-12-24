@@ -14,7 +14,6 @@ const BACKEND = import.meta.env.VITE_API;
 export default function Home() {
     const token = getToken();
     const [loading, setLoading] = useState(false);
-    const toggleLoading = () => {setLoading(!loading); }
     const quotes = [
         "Good things happen when you meet someone new",
         "Every connection starts with a hello",
@@ -33,7 +32,7 @@ export default function Home() {
             <main id="home-page">
                 <Header />
                 <h2 className="txt headline">{quote}</h2>
-                <Xplore loadingState={loading} toggleLoading={toggleLoading} />
+                <Xplore loadingState={loading} setLoading={setLoading} />
                 <ConversationsBar />                
             </main>
         )
@@ -63,22 +62,25 @@ function Welcome() {
     )
 }
 
-function Xplore({ loadingState, toggleLoading }) {
+function Xplore({ loadingState, setLoading }) {
     const navigate = useNavigate();
     
     if (!loadingState) {
         return (
-            <div id="xplore-container">
-                <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
+            <div id="xplore-section">
+                <button id="xplore-btn" onClick={() => { handleXplore(setLoading, navigate); }}>
                     Xplore
+                </button>
+                <button id="outer-space-btn">
+                    Outer Space
                 </button>
             </div>
         );
     } else {
         return (
-            <div id="xplore-container">
+            <div id="xplore-section">
                 <XploreTimer />
-                <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
+                <button id="xplore-btn" onClick={() => { handleXplore(setLoading, navigate); }}>
                     Cancel
                 </button>
             </div>
@@ -89,7 +91,6 @@ function Xplore({ loadingState, toggleLoading }) {
 function XploreTimer() {
     
     const [elapsedSeconds, setElapsedSeconds] = useState(0);
-    
 
     useEffect(() => {
         const startedAt = Date.now();
@@ -100,9 +101,13 @@ function XploreTimer() {
         return () => clearInterval(interval);
     }, []);
 
+    const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+    const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+
     return (
         <div className="timer">
-            <p>Looking for someone... {elapsedSeconds}s</p>      
+            <p className="elapsed-time">{minutes}:{seconds}</p>
+            <p>Looking for someone...</p>      
         </div>
     );
 }

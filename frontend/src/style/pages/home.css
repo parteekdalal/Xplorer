@@ -12,7 +12,7 @@
     color: var(--primary-3);
     transition: all 200ms ease;
     text-align: center;
-} #home-page .headline:hover { color: var(--secondary-1); }
+}
 
 /* home page section */
 #home-page .home-section {
@@ -44,12 +44,17 @@
     scale: 1.01;
     box-shadow: 0 0 10px 0 var(--secondary-2);
 }
-#home-section #xplore-container {
+#home-page #xplore-section {
     position: absolute;
     bottom: 100px;
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
 }
 
-#xplore-container #xplore-btn {
+#xplore-section #xplore-btn {
     width: 200px;
     height: 80px;
     font-size: 2rem;
@@ -58,5 +63,32 @@
     border-radius: var(--border-radius-lg);
     background-color: hsl(from var(--primary-4) h s l / 0.5);
     border: 3px solid var(--primary-4);
-    box-shadow: 0 10px 10px var(--secondary-1);
+    box-shadow: 0 10px 20px var(--secondary-1);
+}
+#xplore-section .timer { text-align: center;}
+#xplore-section .timer p {   
+    color: var(--secondary-3);
+}
+#xplore-section .timer .elapsed-time {
+    color: var(--secondary-5);
+    font-size: 2rem;
+    font-weight: bold;
+}
+#xplore-section #outer-space-btn {
+    height: 40px;
+    width: 140px;
+    margin-top: 20px;
+    position: absolute;
+    bottom: -60px;
+    color: var(--primary-2);
+    background-color: hsl(from var(--primary-2) h s l / 0.2);
+    border: 1px solid var(--primary-2);
+    border-radius: var(--border-radius-sm);
+    transition: all 200ms ease-in;
+    
+}
+#xplore-section #outer-space-btn:hover {
+    scale: 1.2;
+    background-color: var(--primary-4);
+    box-shadow: 0 10px 20px hsl(from var(--secondary-2) h s l / 0.5);
 }
