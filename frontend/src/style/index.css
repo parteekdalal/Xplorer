@@ -7,6 +7,7 @@
 @import './components/header.css';
 @import './components/public-rooms.css';
 @import './components/menu.css';
+@import './components/settings.css';
 @import './components/chat-sidebar.css';
 @import './components/popup.css';
 @import './components/conversations-bar.css';

@@ -37,7 +37,7 @@ export function OptionsMenu({ methods }) {
             </section>
 
             <section className="menu-section">
-                <button className="btn">
+                <button className="btn" onClick={methods.openSettings}>
                     <AiFillSetting /> Settings
                 </button>
             </section>

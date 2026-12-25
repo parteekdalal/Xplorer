@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import List
+from uuid import UUID
 
 # REQUEST
 class UserInfoReq(BaseModel):
@@ -11,6 +12,12 @@ class XploreRequest(BaseModel):
     """
     
     username: str
+    request_id: UUID
+
+
+class XploreCancelRequest(BaseModel):
+    username: str
+    request_id: UUID
     
 
 # RESPONSE

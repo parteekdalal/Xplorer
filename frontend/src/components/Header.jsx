@@ -6,6 +6,7 @@ import { AiOutlineUser } from "react-icons/ai";
 
 // local import
 import { OptionsMenu, NotificationsMenu } from "./Menus";
+import Settings from "./Settings/Settings";
 
 //global variables
 const me = localStorage.getItem("username");
@@ -20,7 +21,8 @@ export function Header() {
         return () => { document.removeEventListener('keydown', handleKeyPress); };
     }, [openMenu]);
     const menuMethods = {
-        close: () => setOpenMenu(null)
+        close: () => setOpenMenu(null),
+        openSettings: () => setOpenMenu("settings")
     }
     return (
         <div id="page-header">
@@ -34,6 +36,7 @@ export function Header() {
                 </button>
                 {(openMenu === "main") && <OptionsMenu methods={menuMethods} />}
                 {(openMenu === "notifications") && <NotificationsMenu methods={menuMethods} />}
+                {(openMenu === "settings") && <Settings methods={menuMethods} />}
             </div>
         </div>
     )

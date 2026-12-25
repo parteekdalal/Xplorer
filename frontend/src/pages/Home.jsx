@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { FaSearch, FaToolbox } from 'react-icons/fa';
+import { toast } from "react-toastify";
 
 import { Header } from '../components/Header.jsx';
 import ConversationsBar from "../components/ConversationsBar.jsx";
 
 import { getToken } from "../utils/auth.js";
-import { handleXplore } from "../utils/home.js";
+import { cancelXplore, handleXplore } from "../utils/home.js";
 
 const BACKEND = import.meta.env.VITE_API;
 
@@ -18,8 +19,9 @@ export default function Home() {
         "Good things happen when you meet someone new",
         "Every connection starts with a hello",
         "The best conversations are yet to come",
-
-        "Are you searching or waiting to be found?...",
+        
+        "Let it be your best conversation",
+        "Are you searching or waiting to be found?",
         "Your brain needs to be figured out by someone",
         "Your smile may make a stranger's day",
         "Someone in the crowd could be the one you need to know",
@@ -64,11 +66,44 @@ function Welcome() {
 
 function Xplore({ loadingState, setLoading }) {
     const navigate = useNavigate();
+    const requestRef = useRef(null);
+
+    function startXplore() {
+        const request = {
+            controller: new AbortController(),
+            requestId: crypto.randomUUID(),
+        };
+        requestRef.current = request;
+
+        void handleXplore(setLoading, navigate, request.controller.signal, request.requestId)
+            .finally(() => {
+                if (requestRef.current === request && !request.controller.signal.aborted) {
+                    requestRef.current = null;
+                }
+            });
+    }
+
+    async function stopXplore() {
+        const request = requestRef.current;
+        if (!request) return;
+
+        request.controller.abort();
+        try {
+            await cancelXplore(request.requestId);
+            if (requestRef.current === request) {
+                requestRef.current = null;
+            }
+            setLoading(false);
+        } catch (err) {
+            console.error("Could not cancel Xplore request", err);
+            toast.error("Couldn't cancel the Xplore request.");
+        }
+    }
     
     if (!loadingState) {
         return (
             <div id="xplore-section">
-                <button id="xplore-btn" onClick={() => { handleXplore(setLoading, navigate); }}>
+                <button id="xplore-btn" onClick={startXplore}>
                     Xplore
                 </button>
                 <button id="outer-space-btn">
@@ -80,7 +115,7 @@ function Xplore({ loadingState, setLoading }) {
         return (
             <div id="xplore-section">
                 <XploreTimer />
-                <button id="xplore-btn" onClick={() => { handleXplore(setLoading, navigate); }}>
+                <button id="xplore-btn" onClick={stopXplore}>
                     Cancel
                 </button>
             </div>

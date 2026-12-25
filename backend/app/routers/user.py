@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.schemas.user import XploreRequest
+from app.schemas.user import XploreRequest, XploreCancelRequest
 from app.database.auth import get_current_user
 from app.database.user import get_user, get_profile_by_id
-from app.database.xplore import xploreWaitlist
+from app.database.xplore import cancelXplore, xploreWaitlist
 
 router = APIRouter(prefix='/user', tags=['user'])
 
@@ -36,7 +36,12 @@ async def getProfile(username: str):
 
 @router.post("/xplore")
 async def xplore(req: XploreRequest):
-    result = await xploreWaitlist(username=req.username)
+    result = await xploreWaitlist(username=req.username, request_id=str(req.request_id))
     if not result["status"]:
         raise HTTPException(status_code=result['status_code'], detail=result['message'])
     return result
+
+@router.post("/xplore/cancel")
+async def cancel_xplore(req: XploreCancelRequest):
+    await cancelXplore(username=req.username, request_id=str(req.request_id))
+    return {"status": True}

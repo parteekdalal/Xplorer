@@ -98,8 +98,8 @@
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(3px);
+    background: hsl(from var(--primary-1) h s l / 0.1);
+    backdrop-filter: blur(20px);
     transition: all 0.5s ease-in-out;
     pointer-events: all;
     z-index: 200;
