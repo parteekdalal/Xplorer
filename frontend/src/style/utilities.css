@@ -2,6 +2,9 @@
 .txt-muted { color: var(--text-secondary); }
 .txt-primary { color: var(--primary-5); }
 .txt-secondary { color: var(--secondary-4); }
+.title {
+    color: var(--primary-7);
+}
 
 .txt-success { color: var(--success); }
 .txt-error { color: var(--error); }

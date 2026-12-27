@@ -1,13 +1,9 @@
-import { createPortal } from "react-dom";
+import { FloatingWindow } from "../FloatingWindow";
 
 export default function Settings({ methods }) {
   return (
-    <>
-      <section id="settings">
-        <h1 id="title">Settings</h1>
-        
-      </section>
-      { createPortal(<div className="overlay" onClick={methods.close} />, document.body ) }
-    </>
+    <FloatingWindow methods={methods} id="settings">
+      <h1 id="title">Settings</h1>
+    </FloatingWindow>
   )
 }
