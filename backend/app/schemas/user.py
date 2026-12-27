@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 from typing import List
+from uuid import UUID
 
 # REQUEST
 class UserInfoReq(BaseModel):
@@ -9,8 +10,13 @@ class XploreRequest(BaseModel):
     """
     Schema for a Xplore Request.
     """
-    
     username: str
+    request_id: UUID
+
+
+class XploreCancelRequest(BaseModel):
+    username: str
+    request_id: UUID
     
 
 # RESPONSE
@@ -43,3 +49,11 @@ class WSMessage(BaseModel):
     content: str
     sender: str = "a"
     content_type: str = "message"
+    
+class UpdatePreferencesRequest(BaseModel):
+    """
+    Schema defination to for a request update xploring preferences of a user's profile.
+    """
+    interests: List[str] | None = None
+    languages: List[str] | None = None
+    preferred_gender: str | None = None

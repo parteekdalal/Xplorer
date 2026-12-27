@@ -2,6 +2,9 @@
 .txt-muted { color: var(--text-secondary); }
 .txt-primary { color: var(--primary-5); }
 .txt-secondary { color: var(--secondary-4); }
+.title {
+    color: var(--primary-7);
+}
 
 .txt-success { color: var(--success); }
 .txt-error { color: var(--error); }
@@ -98,8 +101,8 @@
 .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(3px);
+    background: hsl(from var(--primary-1) h s l / 0.1);
+    backdrop-filter: blur(20px);
     transition: all 0.5s ease-in-out;
     pointer-events: all;
     z-index: 200;

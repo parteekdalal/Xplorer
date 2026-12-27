@@ -1,0 +1,9 @@
+#settings {
+  background-color: hsl(from var(--primary-2) h s l / 0.3);
+  border-radius: var(--border-radius);
+  border: 2px solid var(--secondary-3);
+}
+#settings #title {
+  text-align: center;
+  color: var(--primary-7);
+}

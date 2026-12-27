@@ -135,3 +135,49 @@ async def check_username(username: str) -> int:
     except Exception as e:
         logger.error(f"couldn't check availability for username - {username}: {e}")
         return -1
+
+async def update_profile_preferences(
+    uid: int,
+    interests: list[str] | None = None,
+    languages: list[str] | None = None,
+    preferred_gender: str | None = None,
+):
+    """Update the provided preferences on a user's profile."""
+    try:
+        async with AsyncSessionLocal() as session:
+            result = await session.execute(
+                select(Profile).where(Profile.user_id == uid)
+            )
+            profile = result.scalar_one_or_none()
+            if profile is None:
+                logger.warning(f"profile not found for user: {uid}")
+                return {
+                    "status": False,
+                    "status_code": 404,
+                    "message": "profile not found",
+                }
+
+            if interests is not None:
+                profile.interests = interests
+            if languages is not None:
+                profile.languages = languages
+            if preferred_gender is not None:
+                profile.preferred_gender = (
+                    "a" if preferred_gender.casefold() == "any" else preferred_gender
+                )
+
+            await session.commit()
+            logger.info(f"updated preferences for user: {uid}")
+            return {
+                "status": True,
+                "status_code": 200,
+                "message": "preferences updated",
+            }
+    except Exception as e:
+        error_message = f"error updating profile preferences: {e}"
+        logger.error(error_message)
+        return {
+            "status": False,
+            "status_code": 500,
+            "message": error_message,
+        }

@@ -11,7 +11,7 @@ body {
 
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
+    -webkit-appearance: none;
 }
 
 main {
@@ -28,5 +28,4 @@ button {
     cursor: pointer;
     font-size: 1rem;
     font-weight: bold;
-    transition: all 250ms ease;
 }

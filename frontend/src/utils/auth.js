@@ -47,3 +47,9 @@ export async function postAuth(method, req) {
   }
   return true;
 }
+
+export function logout() {
+  localStorage.removeItem("access_token");
+  localStorage.removeItem("username");
+  
+}

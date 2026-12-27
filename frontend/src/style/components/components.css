@@ -1,0 +1,9 @@
+.floating-window {
+  width: max(90vw, 400px);
+  height: 80vh;
+  position: fixed;
+  top: 70px;
+  left: 0px;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--secondary-3);
+}

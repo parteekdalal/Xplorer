@@ -118,7 +118,9 @@ function ChatMessages({ messages }) {
     const [atBottom, setAtBottom] = useState(true);
 
     const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    useEffect(scrollToBottom, [messages]);
+    useEffect(() => {
+        scrollToBottom();
+    }, [messages]);
 
     const handleScroll = () => {
         const { scrollTop, scrollHeight, clientHeight } = containerRef.current;

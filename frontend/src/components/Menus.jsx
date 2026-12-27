@@ -31,13 +31,13 @@ export function OptionsMenu({ methods }) {
                     <AiOutlineUser /> Join Explorer
                 </button>}
                 
-                <button className="btn">
+                <button className="btn" onClick={methods.openPreferences}>
                     <FaToolbox /> Preferences
                 </button>
             </section>
 
             <section className="menu-section">
-                <button className="btn">
+                <button className="btn" onClick={methods.openSettings}>
                     <AiFillSetting /> Settings
                 </button>
             </section>

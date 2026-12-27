@@ -1,26 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { FaSearch, FaToolbox } from 'react-icons/fa';
+import { toast } from "react-toastify";
 
 import { Header } from '../components/Header.jsx';
 import ConversationsBar from "../components/ConversationsBar.jsx";
 
 import { getToken } from "../utils/auth.js";
-import { handleXplore } from "../utils/home.js";
+import { cancelXplore, handleXplore } from "../utils/home.js";
 
 const BACKEND = import.meta.env.VITE_API;
 
 export default function Home() {
     const token = getToken();
     const [loading, setLoading] = useState(false);
-    const toggleLoading = () => {setLoading(!loading); }
     const quotes = [
         "Good things happen when you meet someone new",
         "Every connection starts with a hello",
         "The best conversations are yet to come",
-
-        "Are you searching or waiting to be found?...",
+        
+        "Let it be your best conversation",
+        "Are you searching or waiting to be found?",
         "Your brain needs to be figured out by someone",
         "Your smile may make a stranger's day",
         "Someone in the crowd could be the one you need to know",
@@ -33,7 +34,7 @@ export default function Home() {
             <main id="home-page">
                 <Header />
                 <h2 className="txt headline">{quote}</h2>
-                <Xplore loadingState={loading} toggleLoading={toggleLoading} />
+                <Xplore loadingState={loading} setLoading={setLoading} />
                 <ConversationsBar />                
             </main>
         )
@@ -63,22 +64,58 @@ function Welcome() {
     )
 }
 
-function Xplore({ loadingState, toggleLoading }) {
+function Xplore({ loadingState, setLoading }) {
     const navigate = useNavigate();
+    const requestRef = useRef(null);
+
+    function startXplore() {
+        const request = {
+            controller: new AbortController(),
+            requestId: crypto.randomUUID(),
+        };
+        requestRef.current = request;
+
+        void handleXplore(setLoading, navigate, request.controller.signal, request.requestId)
+            .finally(() => {
+                if (requestRef.current === request && !request.controller.signal.aborted) {
+                    requestRef.current = null;
+                }
+            });
+    }
+
+    async function stopXplore() {
+        const request = requestRef.current;
+        if (!request) return;
+
+        request.controller.abort();
+        try {
+            await cancelXplore(request.requestId);
+            if (requestRef.current === request) {
+                requestRef.current = null;
+            }
+            setLoading(false);
+        } catch (err) {
+            console.error("Could not cancel Xplore request", err);
+            toast.error("Couldn't cancel the Xplore request.");
+        }
+    }
     
     if (!loadingState) {
         return (
-            <div id="xplore-container">
-                <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
+            <div id="xplore-section">
+                <button id="xplore-btn" onClick={startXplore}>
                     Xplore
+                </button>
+                <button id="outer-space-btn">
+                    Outer Space
                 </button>
             </div>
         );
     } else {
         return (
-            <div id="xplore-container">
+            <div id="xplore-section">
                 <XploreTimer />
-                <button id="xplore-btn" onClick={() => { handleXplore(toggleLoading, navigate); }}>
+                <button id="xplore-btn" onClick={stopXplore}>
                     Cancel
                 </button>
             </div>
@@ -89,7 +126,6 @@ function Xplore({ loadingState, toggleLoading }) {
 function XploreTimer() {
     
     const [elapsedSeconds, setElapsedSeconds] = useState(0);
-    
 
     useEffect(() => {
         const startedAt = Date.now();
@@ -100,9 +136,13 @@ function XploreTimer() {
         return () => clearInterval(interval);
     }, []);
 
+    const minutes = String(Math.floor(elapsedSeconds / 60)).padStart(2, "0");
+    const seconds = String(elapsedSeconds % 60).padStart(2, "0");
+
     return (
         <div className="timer">
-            <p>Looking for someone... {elapsedSeconds}s</p>      
+            <p className="elapsed-time">{minutes}:{seconds}</p>
+            <p>Looking for someone...</p>      
         </div>
     );
 }
