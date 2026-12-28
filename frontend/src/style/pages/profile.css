@@ -63,3 +63,33 @@
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
 }
 #profile-mini:hover #profile-body { top: -2px; }
+
+#profile-page {
+    gap: 10px;
+    position: relative;
+    justify-content: flex-start;
+    background-color: hsl(from var(--secondary-1) h s l / 0.3);
+}
+#profile-page #back-btn {
+    position: absolute;
+    top: 6px; left: 6px;
+    background-color: var(--primary-2);
+    height: 40px;
+    width: 40px;
+    font-size: 2rem;
+    border-radius: var(--border-radius);
+}
+#profile-page .title {
+    padding: 2px 0 0 60px;
+    color: var(--primary-5);
+}
+#profile-page .username-tag {
+    align-self: flex-start;
+    margin: 2px 0 0 60px;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-weight: bold;
+    color: var(--secondary-7);
+    background-color: var(--secondary-5);
+    border-radius: var(--border-radius-sm);   
+}
