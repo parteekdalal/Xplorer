@@ -25,7 +25,7 @@ export function OptionsMenu({ methods }) {
     return (
         <Menu methods={methods}>
             <section className="menu-section">
-                { me ? <button className="btn" onClick={() => {navigate(`/profile/${me}`)}}>
+                { me ? <button className="btn" onClick={() => {navigate(`/p/${me}`)}}>
                     <AiOutlineUser /> Me
                 </button> : <button className="btn" onClick={() => {navigate("/auth")}}>
                     <AiOutlineUser /> Join Explorer

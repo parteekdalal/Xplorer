@@ -33,7 +33,7 @@ async def get_profile_by_id(uid: int):
             "data": {
                 "display_name": user.display_name,
                 "bio": user.bio,
-                "age": datetime.now().year - user.birth_year,
+                "age": (datetime.now().year - user.birth_year) if user.birth_year != 0 else 0,
                 "gender": user.gender,
                 "preferred_gender": user.preferred_gender,
                 "interests": user.interests,
