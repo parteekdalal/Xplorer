@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.schemas.user import XploreRequest, XploreCancelRequest, UpdatePreferencesRequest
 from app.database.auth import get_current_user
-from app.database.user import get_user, get_profile_by_id, update_profile_preferences
+from app.database.user import get_user, search_username, get_profile_by_id, update_profile_preferences
 from app.database.xplore import cancelXplore, xploreWaitlist
 
 router = APIRouter(prefix='/user', tags=['user'])
@@ -16,6 +16,15 @@ async def getUser(username: str):
     result = await get_user(username)
     if result is None:
         raise HTTPException(status_code=404, detail="user not found")
+    if isinstance(result, dict) and not result["status"]:
+        raise HTTPException(status_code=result["status_code"], detail=result["message"])
+    return result
+
+@router.get("/s/{username}")
+async def searchUsername(username: str):
+    result = await search_username(username)
+    if result is None:
+            raise HTTPException(status_code=404, detail="notG result found")
     if isinstance(result, dict) and not result["status"]:
         raise HTTPException(status_code=result["status_code"], detail=result["message"])
     return result
@@ -63,3 +72,4 @@ async def update_preferences(
             detail=result["message"],
         )
     return result
+

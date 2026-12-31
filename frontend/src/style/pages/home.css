@@ -4,7 +4,7 @@
     position: relative;
     align-items: center;
     justify-content: flex-start;
-    background-color: hsl(from var(--secondary-1) h s l / 0.3);
+    background-color: hsl(from var(--secondary-1) h s l / 0.2);
 }
 #home-page .headline {
     margin: 100px;

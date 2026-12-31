@@ -99,9 +99,14 @@ async def search_username(key: str):
     try:
         async with AsyncSessionLocal() as session:
             logger.info(f"searching for usernames containing: {key}")
-            stmt = select(User).where(User.username == key)
+            stmt = (
+                select(User.username)
+                .where(User.username.ilike(f"%{key}%"))
+                .order_by(User.username)
+                .limit(10)
+            )
             result = await session.execute(stmt)
-            data = result.all()
+            data = result.scalars().all()
             if not data:
                 logger.warning(f"no result for: {key}")
                 return {

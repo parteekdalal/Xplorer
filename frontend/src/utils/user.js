@@ -18,3 +18,22 @@ export async function getUserProfile(username) {
     return null;
   }
 }
+
+export async function searchUsername(username, signal) {
+  try {
+    const response = await axios.get(
+      `http://${BACKEND}/user/s/${encodeURIComponent(username)}`,
+      { signal },
+    );
+    return response.data;
+  } catch (error) {
+    if (axios.isCancel(error)) return null;
+    if (error.response?.status !== 404) {
+      console.error("Failed to search for username:", error);
+    }
+    return {
+      status: false,
+      message: error.response?.data?.detail ?? "Unable to search for username.",
+    };
+  }
+}
